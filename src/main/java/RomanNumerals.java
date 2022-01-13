@@ -50,7 +50,15 @@ public class RomanNumerals {
             }
             previousNumber = map.get(input.charAt(i));
         }
-
         return result;
+    }
+
+    public String addNumerals(String firstNumerals, String secondNumerals) {
+
+        RomanNumerals numerals = new RomanNumerals();
+
+        int number = numerals.NumeralsToNumbers(firstNumerals) + numerals.NumeralsToNumbers(secondNumerals);
+
+        return numerals.NumbersToNumerals(number);
     }
 }
