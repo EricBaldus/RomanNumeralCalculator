@@ -35,20 +35,22 @@ public class RomanNumerals {
         map.put('D', 500);
         map.put('M', 1000);
 
-        int number = map.get(input.charAt(0));
-        int previousNumber = number;
+        int result = map.get(input.charAt(0));
+        int previousNumber = result;
 
         for (int i = 1; i < input.length(); i++) {
 
-            if (map.get(input.charAt(i)) <= previousNumber) {
-                number += map.get(input.charAt(i));
+            int currentNumber = map.get(input.charAt(i));
+
+            if (currentNumber <= previousNumber) {
+                result += currentNumber;
             }
             else {
-                number = (map.get(input.charAt(i)) - number);
+                result += (currentNumber - (previousNumber * 2));
             }
-            previousNumber = number;
+            previousNumber = map.get(input.charAt(i));
         }
 
-        return number;
+        return result;
     }
 }
